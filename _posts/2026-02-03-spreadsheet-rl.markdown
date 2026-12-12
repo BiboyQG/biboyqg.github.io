@@ -13,6 +13,6 @@ website: https://spreadsheet-rl.github.io/
 dataset: https://huggingface.co/datasets/Spreadsheet-RL/Spreadsheet-RL
 ---
 
-We present Spreadsheet-RL, an end-to-end reinforcement learning post-training framework for spreadsheet agents in a realistic Microsoft Excel environment. Spreadsheet-RL combines automated construction of paired start-goal spreadsheet tasks, Spreadsheet Gym for multi-turn tool-based interaction, and GRPO training with outcome-based rewards. On SpreadsheetBench, it improves Qwen3-4B-Thinking-2507 Pass@1 from 12.0% to 23.4%; on Domain-Spreadsheet, it raises Pass@1 from 8.4% to 17.2%.
+We present Spreadsheet-RL, an end-to-end reinforcement learning post-training framework for spreadsheet agents in a realistic Microsoft Excel environment. Spreadsheet-RL distills 18.8k+ ExcelForum threads and 32.6k+ workbooks into 5,928 Excel-recalculated RL tasks, pairs a filesystem-isolated Spreadsheet Gym with a high-throughput asynchronous Excel COM verifier, and runs multi-turn GRPO training—raising Qwen3-4B Pass@1 from 12.0% to 23.4% on SpreadsheetBench (matching o3) and from 8.4% to 17.2% on Domain-Spreadsheet, and Qwen3-8B from 15.9% to 22.3%.
 
 \* Equal contribution. <sup>&dagger;</sup> Project lead.

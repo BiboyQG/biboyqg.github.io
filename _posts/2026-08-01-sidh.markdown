@@ -1,0 +1,11 @@
+---
+layout: post
+title: "SIDH: Self-Improving Data Harnesses for Agentic Reinforcement Learning"
+date: 2026-08-01 22:21:59 +00:00
+image: /images/sidh.png
+categories: UIUC-SSAIL
+author: "Banghao Chi"
+dataset: https://huggingface.co/Self-Improving-Data-Harness
+---
+
+We propose Self-Improving Data Harnesses (SIDH), a domain-general RSI-inspired framework where an outer optimizer iteratively evolves a multi-agent Curator–Builder–Auditor data harness from execution traces to synthesize source-grounded, executable-reward RL tasks, gated by a blinded held-out acceptance suite combining model-family-isolated two-order pairwise judging, rollout learnability checks, and executable reward self-verification.

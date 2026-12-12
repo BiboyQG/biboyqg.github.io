@@ -1,0 +1,10 @@
+---
+layout: post
+title: "SysPilot: An Autonomous Self-Improving LLM Serving System"
+date: 2026-08-15 22:21:59 +00:00
+image: /images/syspilot.png
+categories: UIUC-SSAIL
+author: "Banghao Chi"
+---
+
+We build SysPilot, an autonomous self-improving serving system on SGLang that decouples zero-overhead live serving from ledger-backed CPU staging. SysPilot runs real scheduler and KV/Mamba-cache commits on CPU via a CPU-coupled hybrid ridge–GBDT predictor with online re-calibration (12–31× faster than GPU replays within 4.1% error), uses counterfactual probes and GPU profiling to route parallel control-, data-, and cross-layer branches, and gates promotion behind AST/LLM diff checks, concurrent log-probability parity, and task-noise-gated causal paired replays—achieving 1.35× (up to 1.58×) and 1.25× geomean speedups over tuned flag sweeps on 4× AMD MI300A and 4× NVIDIA GH200 with rapid warm-start drift recovery.
