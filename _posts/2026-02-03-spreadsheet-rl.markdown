@@ -6,7 +6,9 @@ image: /images/spreadsheet-rl.png
 categories: publications
 author: "Banghao Chi"
 authors: "<strong>Banghao Chi*</strong>, Yining Xie*, Mingyuan Wu*<sup>&dagger;</sup>, Jingcheng Yang, Jize Jiang, Zhaoheng Li, Shengyi Qian, Minjia Zhang, Klara Nahrstedt, Rui Hou, Xiangjun Fan, Hanchao Yu"
-venue: "arXiv preprint"
+venue: "International Conference on Learning Representations (ICLR)"
+year: 2027
+presentation: "Poster"
 paper: https://arxiv.org/abs/2605.22642
 code: https://github.com/Spreadsheet-RL/Spreadsheet-RL
 website: https://spreadsheet-rl.github.io/

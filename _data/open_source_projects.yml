@@ -12,4 +12,4 @@
   repo: Spreadsheet-RL/Spreadsheet-RL
   url: https://github.com/Spreadsheet-RL/Spreadsheet-RL
   image: /images/spreadsheet-rl.png
-  description: An end-to-end reinforcement learning post-training framework for spreadsheet agents in a realistic Microsoft Excel environment.
+  description: An end-to-end reinforcement learning post-training framework for spreadsheet agents in a realistic Microsoft Excel environment (ICLR 2027).

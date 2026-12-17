@@ -235,7 +235,7 @@
                 <br />
                 <font color="#38b000"
                   ><em><strong>{{post.venue}}</strong></em></font
-                >, {{ post.date | date: "%Y" }}
+                >, {% if post.year %}{{ post.year }}{% else %}{{ post.date | date: "%Y" }}{% endif %}{% if post.presentation %} ({{post.presentation}}){% endif %}
                 <br />
                 {% if post.paper %}
                 <a href="{{post.paper}}">paper</a> / {% endif %} {% if
