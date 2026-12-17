@@ -10,6 +10,7 @@ venue: "International Conference on Learning Representations (ICLR)"
 year: 2027
 presentation: "Poster"
 paper: https://arxiv.org/abs/2605.22642
+openreview: https://openreview.net/forum?id=XXce8BsDpV
 code: https://github.com/Spreadsheet-RL/Spreadsheet-RL
 website: https://spreadsheet-rl.github.io/
 dataset: https://huggingface.co/datasets/Spreadsheet-RL/Spreadsheet-RL
