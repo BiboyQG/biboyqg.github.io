@@ -24,9 +24,9 @@
     </div>
   </div>
   <div class="shell site-footer__meta">
-    <p>&copy; {{ site.time | date: "%Y" }} {{ profile.name }}<span class="sep" aria-hidden="true">·</span>Last updated {{ site.time | date: "%B %Y" }}</p>
+    <p>&copy; {{ site.time | date: "%Y" }} {{ profile.name }}. Last updated {{ site.time | date: "%B %Y" }}</p>
     {%- if profile.location %}
-    <p class="site-footer__place">{{ profile.location }}{% if profile.timezone %}<span data-clock-wrap hidden><span class="sep" aria-hidden="true">·</span><span data-clock="{{ profile.timezone }}"></span></span>{% endif %}</p>
+    <p class="site-footer__place">{{ profile.location }}{% if profile.timezone %}<span data-clock-wrap hidden>, <span data-clock="{{ profile.timezone }}"></span></span>{% endif %}</p>
     {%- endif %}
     <a class="to-top" href="#top">Back to top{% include icon.html name="arrow-up" %}</a>
   </div>

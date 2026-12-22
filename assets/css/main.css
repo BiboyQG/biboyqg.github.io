@@ -256,11 +256,6 @@ b {
   transform: none;
 }
 
-.sep {
-  margin-inline: 0.55em;
-  color: var(--faint);
-}
-
 .icon {
   flex: none;
   width: 1em;
@@ -1060,11 +1055,10 @@ html[data-lightbox-open] {
   line-height: 1.6;
 }
 
-/* The dot trails its item, so a wrapped line never starts with one. */
-.work__meta > span:not(:last-child)::after {
-  content: "·";
-  margin-left: 0.6em;
-  color: var(--faint);
+.work__venue,
+.work__status,
+.work__kind {
+  margin-right: 0.45em;
 }
 
 .work__venue {

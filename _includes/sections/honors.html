@@ -6,7 +6,7 @@
     <p class="row__when">{% if a.year == prev_year %}<span class="sr-only">{{ a.year }}</span>{% else %}{{ a.year }}{% endif %}</p>
     <div class="row__what">
       <p class="row__title">{{ a.award }}</p>
-      <p class="row__sub">{{ a.institution }}{% if a.detail %}<span class="sep" aria-hidden="true">·</span>{{ a.detail }}{% endif %}</p>
+      <p class="row__sub">{{ a.institution }}{% if a.detail %}, {{ a.detail }}{% endif %}</p>
     </div>
   </li>
   {%- assign prev_year = a.year -%}

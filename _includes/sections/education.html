@@ -6,7 +6,7 @@
       <p class="row__title">{{ e.degree }}</p>
       <p class="row__sub">
         {%- if e.url %}<a href="{{ e.url }}">{{ e.institution }}</a>{% else %}{{ e.institution }}{% endif -%}
-        {%- if e.note %}<span class="sep" aria-hidden="true">·</span>{{ e.note }}{% endif -%}
+        {%- if e.note %}, {{ e.note }}{% endif -%}
       </p>
     </div>
   </li>

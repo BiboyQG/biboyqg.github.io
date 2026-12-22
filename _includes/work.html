@@ -24,16 +24,14 @@
     <p class="work__meta">
       {%- if w.venue_short -%}
       <span class="work__venue">{{ w.venue_short }} {{ w.year }}</span>
-      {%- if w.venue %} <span>{{ w.venue }}</span>{% endif %}
-      {%- if w.note %} <span>{{ w.note }}</span>{% endif %}
+      {%- if w.venue or w.note %} <span>{{ w.venue }}{% if w.venue and w.note %} ({{ w.note }}){% elsif w.note %}{{ w.note }}{% endif %}</span>{% endif %}
       {%- else -%}
       {%- if w.status == "ongoing" -%}
       <span class="work__status"><span class="pulse" aria-hidden="true"></span>In progress</span>
       {%- elsif w.kind -%}
       <span class="work__kind">{{ w.kind }}</span>
-      {%- endif %}
-      {%- if w.where %} <span>{{ w.where }}</span>{% endif %}
-      {%- if w.period %} <span>{{ w.period }}</span>{% endif %}
+      {%- endif -%}
+      {%- if w.where or w.period %}{% if w.status == "ongoing" or w.kind %} {% endif %}<span>{{ w.where }}{% if w.where and w.period %} ({{ w.period }}){% elsif w.period %}{{ w.period }}{% endif %}</span>{% endif %}
       {%- endif -%}
     </p>
     <h3 class="work__title">

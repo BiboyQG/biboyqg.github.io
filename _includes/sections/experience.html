@@ -19,7 +19,7 @@
             {%- if e.organization_url %}<a href="{{ e.organization_url }}">{{ e.organization }}</a>{% else %}{{ e.organization }}{% endif -%}
             {%- if e.organization_short %} ({{ e.organization_short }}){% endif -%}
           {%- endif -%}
-          {%- if e.location %}<span class="sep" aria-hidden="true">·</span>{{ e.location }}{% endif -%}
+          {%- if e.location %}, {{ e.location }}{% endif -%}
         </p>
       </div>
     </li>
