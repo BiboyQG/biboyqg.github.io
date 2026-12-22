@@ -71,7 +71,9 @@ still works: the page falls back to the full-size image.
 
 ## Run it locally
 
-You need Ruby 2.6 or newer and Bundler. The Ruby that ships with macOS works.
+You need Ruby 3.3 or newer and Bundler (matching GitHub Pages' Ruby 3.3
+environment; on macOS, install it with `brew install ruby@3.3` and put
+`/opt/homebrew/opt/ruby@3.3/bin` on your `PATH`).
 
 ```sh
 bundle config set --local path vendor/bundle   # once

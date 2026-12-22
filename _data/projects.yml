@@ -68,7 +68,6 @@
     SmoothQConv, channel-wise quantization, and Hessian-guided bit-width
     allocation.
   links:
-    - { label: Manuscript, url: "/pdfs/q_lidar.pdf" }
     - { label: Code, url: "https://github.com/BiboyQG/Quantization-on-3D-Object-Detection" }
 
 - id: knowledge-agents
