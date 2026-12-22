@@ -1,0 +1,98 @@
+# Publications (peer-reviewed), in display order — newest first.
+#
+#   - id: short-name            # anchor: banghaochi.com/#short-name
+#     title: "Full paper title"
+#     authors:                  # one per line; your own name is highlighted.
+#       - First Author*         #   trailing * and † are rendered as markers
+#       - Second Author
+#     author_note: "* Equal contribution"     # optional legend for the markers
+#     venue: Full Venue Name
+#     venue_short: ACRONYM      # shown as the badge, together with the year
+#     year: 2027
+#     note: Poster              # optional: Oral, Spotlight, Best Paper, ...
+#     image: figure.png         # optional, file in images/ (run scripts/make-thumbs.sh)
+#     summary: >-               # one paragraph; long text collapses to three lines
+#       What the paper does.
+#     links:                    # shown in this order; the first one is also the title link
+#       - { label: Paper, url: "https://..." }
+
+- id: spreadsheet-rl
+  title: "Spreadsheet-RL: Advancing Large Language Model Agents on Realistic Spreadsheet Tasks via Reinforcement Learning"
+  authors:
+    - Banghao Chi*
+    - Yining Xie*
+    - Mingyuan Wu*†
+    - Jingcheng Yang
+    - Jize Jiang
+    - Zhaoheng Li
+    - Shengyi Qian
+    - Minjia Zhang
+    - Klara Nahrstedt
+    - Rui Hou
+    - Xiangjun Fan
+    - Hanchao Yu
+  author_note: "* Equal contribution · † Project lead"
+  venue: International Conference on Learning Representations
+  venue_short: ICLR
+  year: 2027
+  note: Poster
+  image: spreadsheet-rl.png
+  summary: >-
+    We present Spreadsheet-RL, an end-to-end reinforcement learning
+    post-training framework for spreadsheet agents in a realistic Microsoft
+    Excel environment. Spreadsheet-RL distills 18.8k+ ExcelForum threads and
+    32.6k+ workbooks into 5,928 Excel-recalculated RL tasks, pairs a
+    filesystem-isolated Spreadsheet Gym with a high-throughput asynchronous
+    Excel COM verifier, and runs multi-turn GRPO training—raising Qwen3-4B
+    Pass@1 from 12.0% to 23.4% on SpreadsheetBench (matching o3) and from 8.4%
+    to 17.2% on Domain-Spreadsheet, and Qwen3-8B from 15.9% to 22.3%.
+  links:
+    - { label: Project page, url: "https://spreadsheet-rl.github.io/" }
+    - { label: Paper, url: "https://arxiv.org/abs/2605.22642" }
+    - { label: OpenReview, url: "https://openreview.net/forum?id=XXce8BsDpV" }
+    - { label: Code, url: "https://github.com/Spreadsheet-RL/Spreadsheet-RL" }
+    - { label: Dataset, url: "https://huggingface.co/datasets/Spreadsheet-RL/Spreadsheet-RL" }
+
+- id: llmarking
+  title: "LLMarking: Adaptive Automatic Short-Answer Grading Using Large Language Models"
+  authors:
+    - Hanling Wang*
+    - Banghao Chi*
+    - Yufei Wu*
+    - Kexin Chen
+    - Di Wu
+    - Songning Liu
+    - Yiwei Li
+    - Hanyan Niu
+    - Xiaohui Zhu
+  author_note: "* Equal contribution"
+  venue: ACM Conference on Learning @ Scale
+  venue_short: ACM L@S
+  year: 2025
+  image: llmarking.png
+  summary: >-
+    We present LLMarking, a novel automatic short-answer grading system that
+    leverages large language models along with a Key Point Scoring Framework
+    and Prompt Dynamic Adjustment to deliver flexible, accurate, and
+    explainable assessments across various educational contexts.
+  links:
+    - { label: Paper, url: "https://doi.org/10.1145/3698205.3729551" }
+    - { label: Project page, url: "https://banghaochi.com/blog/blog/llmarking/" }
+    - { label: Code, url: "https://github.com/BiboyQG/LLMarking" }
+    - { label: Poster, url: "https://drive.google.com/file/d/1xbt0JpxOxuztEoUPi2vq6u0BzlNOKq7P/view?usp=drive_link" }
+
+- id: object-detection
+  title: "Research Advanced in the Object Detection Based on Deep Learning"
+  authors:
+    - Banghao Chi
+  venue: International Conference on Applied Physics and Computing
+  venue_short: ICAPC
+  year: 2022
+  image: object_detection.png
+  summary: >-
+    We provide a comprehensive review and experimental analysis of recent
+    advances in object detection based on deep learning, categorizing methods
+    into traditional, anchor-based, and anchor-free frameworks, and
+    highlighting their performance and future challenges.
+  links:
+    - { label: Paper, url: "https://ieeexplore.ieee.org/document/10091401" }

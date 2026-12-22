@@ -1,31 +1,43 @@
-- year: "2025"
-  award: "High Distinction in Mathematics (Departmental Honors)"
-  institution: "U of I at Urbana-Champaign"
+# Awards & honors, newest first.
+#
+#   - year: "2025"
+#     award: "Name of the award"
+#     detail: "Top 1%"            # optional qualifier, shown after the name
+#     institution: "Who gave it"
 
 - year: "2025"
-  award: "University Dean's List (top 20% excellence)"
-  institution: "U of I at Urbana-Champaign"
+  award: "High Distinction in Mathematics"
+  detail: "Departmental Honors"
+  institution: "UIUC"
+
+- year: "2025"
+  award: "University Dean's List"
+  detail: "Top 20%"
+  institution: "UIUC"
 
 - year: "2024"
-  award: "University Dean's List (top 20% excellence)"
-  institution: "U of I at Urbana-Champaign"
+  award: "University Dean's List"
+  detail: "Top 20%"
+  institution: "UIUC"
 
 - year: "2023"
-  award: "University Academic Excellence Award (top 1% excellence)"
-  institution: "Xi'an Jiaotong Liverpool University"
+  award: "University Academic Excellence Award"
+  detail: "Top 1%"
+  institution: "Xi'an Jiaotong-Liverpool University"
 
 - year: "2022"
   award: "Summer Undergraduate Research Best Poster Award"
-  institution: "Xi'an Jiaotong Liverpool University"
+  institution: "Xi'an Jiaotong-Liverpool University"
 
 - year: "2022"
-  award: "University Academic Achievement Award (top 2% excellence)"
-  institution: "Xi'an Jiaotong Liverpool University"
+  award: "University Academic Achievement Award"
+  detail: "Top 2%"
+  institution: "Xi'an Jiaotong-Liverpool University"
 
 - year: "2022"
-  award: "Awarded 2nd Prize in Asia and Pacific Mathematical Contest in Modeling"
+  award: "Second Prize, Asia and Pacific Mathematical Contest in Modeling"
   institution: "Consortium for MAP"
 
 - year: "2021"
-  award: "Awarded 2nd Prize of FLTRP Cup National English Speaking Contest"
-  institution: "Foreign Language Research Press"
+  award: "Second Prize, FLTRP Cup National English Speaking Contest"
+  institution: "Foreign Language Teaching and Research Press"

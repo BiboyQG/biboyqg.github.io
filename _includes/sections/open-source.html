@@ -1,0 +1,25 @@
+<ul class="repos">
+  {%- for project in site.data.open_source %}
+  <li data-reveal>
+    <a class="repo" href="https://github.com/{{ project.repo }}" data-repo="{{ project.repo }}">
+      <div class="repo__meta">
+        <p class="repo__path">{{ project.repo }}</p>
+        <dl class="repo__stats">
+          <div class="stat" title="GitHub stars">
+            <dt>{% include icon.html name="star" %}<span class="sr-only">Stars</span></dt>
+            <dd data-stat="stars">&ndash;</dd>
+          </div>
+          <div class="stat" title="GitHub forks">
+            <dt>{% include icon.html name="fork" %}<span class="sr-only">Forks</span></dt>
+            <dd data-stat="forks">&ndash;</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="repo__main">
+        <h3 class="repo__title">{{ project.title }}{% include icon.html name="arrow-up-right" %}</h3>
+        <p class="repo__desc">{{ project.description }}</p>
+      </div>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>

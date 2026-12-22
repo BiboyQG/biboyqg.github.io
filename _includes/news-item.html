@@ -1,0 +1,6 @@
+<li class="row" data-reveal>
+  <time class="row__when" datetime="{{ include.item.date | date: '%Y-%m-%d' }}" data-news-date>{{ include.item.date | date: "%b %Y" }}</time>
+  <div class="row__what">
+    <p class="news__text">{{ include.item.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+  </div>
+</li>

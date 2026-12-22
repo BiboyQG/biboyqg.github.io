@@ -1,0 +1,21 @@
+{%- assign items = site.data.news | sort: "date" | reverse -%}
+{%- assign limit = site.news_limit | default: 5 -%}
+<ol class="rows">
+  {%- for item in items limit: limit %}
+  {% include news-item.html item=item %}
+  {%- endfor %}
+</ol>
+{%- if items.size > limit %}
+<div class="collapse" id="news-earlier" data-collapse>
+  <div class="collapse__inner">
+    <ol class="rows rows--continued">
+      {%- for item in items offset: limit %}
+      {% include news-item.html item=item %}
+      {%- endfor %}
+    </ol>
+  </div>
+</div>
+<button class="more-btn" type="button" data-collapse-toggle aria-expanded="false" aria-controls="news-earlier" data-label-open="Show less" data-label-closed="Earlier news">
+  <span data-collapse-label>Earlier news</span>{% include icon.html name="plus" %}
+</button>
+{%- endif %}

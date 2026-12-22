@@ -1,0 +1,33 @@
+{%- assign profile = site.data.profile -%}
+<footer class="site-footer" id="contact">
+  <div class="shell site-footer__grid">
+    <div class="section__rail">
+      <h2 class="section__title">Contact</h2>
+    </div>
+    <div class="site-footer__body">
+      <p class="contact">
+        <a class="contact__email" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+        <button class="copy-btn" type="button" data-copy="{{ profile.email }}" aria-label="Copy email address">
+          <span class="copy-btn__icon copy-btn__icon--copy">{% include icon.html name="copy" %}</span>
+          <span class="copy-btn__icon copy-btn__icon--done">{% include icon.html name="check" %}</span>
+          <span class="copy-btn__label" data-copy-label aria-live="polite">Copy</span>
+        </button>
+      </p>
+      <ul class="link-list">
+        {%- for link in profile.links %}
+        <li><a class="tlink" href="{{ link.url }}">{{ link.label }}{% include icon.html name="arrow-up-right" %}</a></li>
+        {%- endfor %}
+        {%- if profile.cv %}
+        <li><a class="tlink" href="{{ profile.cv | relative_url }}">CV{% include icon.html name="arrow-up-right" %}</a></li>
+        {%- endif %}
+      </ul>
+    </div>
+  </div>
+  <div class="shell site-footer__meta">
+    <p>&copy; {{ site.time | date: "%Y" }} {{ profile.name }}<span class="sep" aria-hidden="true">·</span>Last updated {{ site.time | date: "%B %Y" }}</p>
+    {%- if profile.location %}
+    <p class="site-footer__place">{{ profile.location }}{% if profile.timezone %}<span data-clock-wrap hidden><span class="sep" aria-hidden="true">·</span><span data-clock="{{ profile.timezone }}"></span></span>{% endif %}</p>
+    {%- endif %}
+    <a class="to-top" href="#top">Back to top{% include icon.html name="arrow-up" %}</a>
+  </div>
+</footer>

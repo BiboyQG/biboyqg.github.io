@@ -1,0 +1,14 @@
+<ol class="rows">
+  {%- for e in site.data.education %}
+  <li class="row" data-reveal>
+    <p class="row__when">{{ e.period }}</p>
+    <div class="row__what">
+      <p class="row__title">{{ e.degree }}</p>
+      <p class="row__sub">
+        {%- if e.url %}<a href="{{ e.url }}">{{ e.institution }}</a>{% else %}{{ e.institution }}{% endif -%}
+        {%- if e.note %}<span class="sep" aria-hidden="true">·</span>{{ e.note }}{% endif -%}
+      </p>
+    </div>
+  </li>
+  {%- endfor %}
+</ol>

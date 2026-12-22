@@ -1,0 +1,70 @@
+---
+layout: default
+---
+{%- assign profile = site.data.profile -%}
+{%- assign avatar_stem = profile.avatar | split: "." | first -%}
+{%- assign avatar_thumb = "/images/thumbs/" | append: avatar_stem | append: ".webp" -%}
+{%- assign avatar_file = site.static_files | where: "path", avatar_thumb | first -%}
+{%- assign avatar_src = "/images/" | append: profile.avatar -%}
+{%- if avatar_file -%}{%- assign avatar_src = avatar_thumb -%}{%- endif -%}
+
+<section class="hero shell" id="top" aria-labelledby="hero-name">
+  <div class="hero__rail">
+    <div class="portrait intro" style="--i: 0">
+      <img src="{{ avatar_src | relative_url }}" width="552" height="556" alt="Portrait of {{ profile.name }}" fetchpriority="high" decoding="async">
+    </div>
+  </div>
+  <div class="hero__body">
+    <h1 class="hero__name" id="hero-name" data-hero-name>
+      {%- assign words = profile.name | split: " " -%}
+      {%- for word in words -%}
+      <span class="hero__word"><span style="--i: {{ forloop.index0 }}">{{ word }}</span></span>{% unless forloop.last %}{{ " " }}{% endunless %}
+      {%- endfor -%}
+    </h1>
+    <p class="hero__role intro" style="--i: 2">
+      {{ profile.role }}<span class="sep" aria-hidden="true">·</span>{{ profile.affiliation }}
+    </p>
+    <div class="bio intro" style="--i: 3">
+      {{ content }}
+    </div>
+    <ul class="hero__links intro" style="--i: 4">
+      {%- if profile.cv %}
+      <li><a class="btn" href="{{ profile.cv | relative_url }}">CV{% include icon.html name="arrow-down" %}</a></li>
+      {%- endif %}
+      <li><a class="tlink" href="mailto:{{ profile.email }}">Email</a></li>
+      {%- for link in profile.links %}
+      <li><a class="tlink" href="{{ link.url }}">{{ link.label }}{% include icon.html name="arrow-up-right" %}</a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{% for s in site.data.sections -%}
+<section class="section shell" id="{{ s.id }}" aria-labelledby="{{ s.id }}-title" data-section>
+  <header class="section__rail">
+    <h2 class="section__title" id="{{ s.id }}-title">{{ s.label }}</h2>
+    {%- if s.note %}
+    <p class="section__note">{{ s.note }}</p>
+    {%- endif %}
+  </header>
+  <div class="section__body">
+    {% include sections/{{ s.id }}.html %}
+  </div>
+</section>
+{% endfor %}
+
+<template id="more-button">
+  <button class="more-btn" type="button" aria-expanded="false">
+    <span data-more-label>More</span>{% include icon.html name="plus" %}
+  </button>
+</template>
+
+<dialog class="lightbox" data-lightbox aria-label="Figure viewer" tabindex="-1">
+  <figure class="lightbox__figure">
+    <div class="lightbox__frame"><img class="lightbox__img" alt="" data-lightbox-img></div>
+    <figcaption class="lightbox__caption" data-lightbox-caption></figcaption>
+  </figure>
+  <button class="icon-btn lightbox__close" type="button" data-lightbox-close aria-label="Close figure">
+    {%- include icon.html name="close" -%}
+  </button>
+</dialog>

@@ -1,0 +1,71 @@
+{%- comment -%}
+  One research entry (publication or project).
+  Usage: {% include work.html item=entry %}
+{%- endcomment -%}
+{%- assign w = include.item -%}
+{%- assign me = site.data.profile.name -%}
+{%- assign primary = w.links | first -%}
+{%- assign short_title = w.title | split: ":" | first -%}
+<article class="work{% unless w.image %} work--plain{% endunless %}" id="{{ w.id }}" data-reveal>
+  {%- if w.image %}
+  {%- assign stem = w.image | split: "." | first -%}
+  {%- assign full = "/images/" | append: w.image -%}
+  {%- assign thumb = "/images/thumbs/" | append: stem | append: ".webp" -%}
+  {%- assign thumb_file = site.static_files | where: "path", thumb | first -%}
+  {%- unless thumb_file -%}{%- assign thumb = full -%}{%- endunless %}
+  <figure class="work__figure">
+    <button class="plate" type="button" data-zoom="{{ full | relative_url }}" data-caption="{{ w.title | escape }}" aria-label="Enlarge figure: {{ short_title | escape }}">
+      <img src="{{ thumb | relative_url }}" alt="" loading="lazy" decoding="async">
+    </button>
+  </figure>
+  {%- endif %}
+  <div class="work__body">
+    {%- comment %} Items are separated by a real space so the line can wrap between them. {% endcomment %}
+    <p class="work__meta">
+      {%- if w.venue_short -%}
+      <span class="work__venue">{{ w.venue_short }} {{ w.year }}</span>
+      {%- if w.venue %} <span>{{ w.venue }}</span>{% endif %}
+      {%- if w.note %} <span>{{ w.note }}</span>{% endif %}
+      {%- else -%}
+      {%- if w.status == "ongoing" -%}
+      <span class="work__status"><span class="pulse" aria-hidden="true"></span>In progress</span>
+      {%- elsif w.kind -%}
+      <span class="work__kind">{{ w.kind }}</span>
+      {%- endif %}
+      {%- if w.where %} <span>{{ w.where }}</span>{% endif %}
+      {%- if w.period %} <span>{{ w.period }}</span>{% endif %}
+      {%- endif -%}
+    </p>
+    <h3 class="work__title">
+      {%- if primary %}<a href="{{ primary.url | relative_url }}">{{ w.title }}</a>{% else %}{{ w.title }}{% endif -%}
+    </h3>
+    {%- if w.authors %}
+    <p class="work__authors">
+      {%- for author in w.authors -%}
+      {%- assign name = author | remove: "*" | remove: "†" | remove: "‡" | strip -%}
+      {%- assign marks = author | remove: name | strip -%}
+      {%- assign stars = marks | remove: "†" | remove: "‡" -%}
+      {%- assign daggers = marks | remove: "*" -%}
+      {%- if name == me %}<strong class="me">{{ name }}</strong>{% else %}{{ name }}{% endif -%}
+      {{- stars -}}{%- if daggers != "" %}<sup>{{ daggers }}</sup>{% endif -%}
+      {%- unless forloop.last %}, {% endunless -%}
+      {%- endfor -%}
+      {%- if w.author_note %}<span class="work__author-note">{{ w.author_note }}</span>{% endif %}
+    </p>
+    {%- elsif w.with %}
+    <p class="work__authors">{{ w.with }}</p>
+    {%- endif %}
+    {%- if w.summary %}
+    <div class="clamp" data-clamp>
+      <p class="work__summary">{{ w.summary }}</p>
+    </div>
+    {%- endif %}
+    {%- if w.links %}
+    <ul class="work__links">
+      {%- for link in w.links %}
+      <li><a class="chip" href="{{ link.url | relative_url }}">{{ link.label }}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</article>

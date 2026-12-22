@@ -1,0 +1,57 @@
+# News
+# ----
+# Add an entry anywhere in this file: items are sorted by date when the site
+# is built, newest first. The first `news_limit` items (see _config.yml) are
+# shown; older ones sit behind the "Earlier" toggle.
+#
+#   - date: 2027-01-15        # YYYY-MM-DD. Only the month and year are displayed.
+#     text: >-                # One or two sentences of Markdown.
+#       Something happened, with a [link](https://example.com) and *emphasis*.
+#
+# Tips
+#   - `>-` lets the text wrap over several lines. Keep it indented.
+#   - Link to an entry on this page with its id, e.g. [*SysPilot*](#syspilot).
+#   - Items dated within the last 45 days get a small "new" marker automatically.
+
+- date: 2026-12-17
+  text: >-
+    [*Spreadsheet-RL*](#spreadsheet-rl) was accepted to **ICLR 2027** as a
+    poster ([OpenReview](https://openreview.net/forum?id=XXce8BsDpV)).
+
+- date: 2026-08-01
+  text: >-
+    Started two projects on self-improving AI systems with Prof.
+    [Minjia Zhang](https://minjiazhang.github.io/):
+    [*SysPilot*](#syspilot), an autonomous self-improving LLM serving system,
+    and [*SIDH*](#sidh), self-improving data harnesses for agentic RL.
+
+- date: 2026-05-21
+  text: >-
+    The [*Spreadsheet-RL*](#spreadsheet-rl) preprint is on
+    [arXiv](https://arxiv.org/abs/2605.22642), with a
+    [project page](https://spreadsheet-rl.github.io/) and
+    [code](https://github.com/Spreadsheet-RL/Spreadsheet-RL).
+
+- date: 2026-05-18
+  text: >-
+    Lead Graduate Teaching Assistant for
+    [CS 519: Scientific Visualization](https://courses.illinois.edu/schedule/2026/summer/CS/519)
+    in Summer 2026.
+
+- date: 2025-12-04
+  text: >-
+    Open-sourced [WeChat-MCP](https://github.com/BiboyQG/WeChat-MCP), an MCP
+    server for macOS that lets AI assistants read and reply to WeChat messages.
+
+- date: 2025-08-25
+  text: >-
+    Started my M.S. in Computer Science at UIUC and joined
+    [SSAIL](https://supercomputing-system-ai-lab.github.io/) as a Graduate
+    Research Assistant, after completing my B.S. in Mathematics with
+    High Distinction.
+
+- date: 2025-07-17
+  text: >-
+    [*LLMarking*](#llmarking) was published in the proceedings of
+    **ACM Learning @ Scale 2025**
+    ([paper](https://doi.org/10.1145/3698205.3729551)).

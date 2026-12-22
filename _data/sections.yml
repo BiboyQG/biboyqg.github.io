@@ -1,0 +1,27 @@
+# The sections of the home page, in display order. Each `id` is both the
+# anchor (banghaochi.com/#news) and the template in _includes/sections/<id>.html.
+# Reorder the entries to reorder the page; delete one to hide that section.
+# `note` is an optional line shown under the section title.
+
+- id: news
+  label: News
+
+- id: publications
+  label: Publications
+
+- id: projects
+  label: Projects
+  note: Ongoing and unpublished research work.
+
+- id: open-source
+  label: Open Source
+  note: Selected GitHub projects with live repository activity.
+
+- id: experience
+  label: Experience
+
+- id: education
+  label: Education
+
+- id: honors
+  label: Honors

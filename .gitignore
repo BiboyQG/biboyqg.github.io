@@ -1,11 +1,14 @@
-_site
-.DS_Store
-.jekyll
+# Jekyll build output and caches
+_site/
+.jekyll-cache/
 .jekyll-metadata
-.bundle
-.sass-cache
-Gemfile
+.sass-cache/
+
+# Local Ruby toolchain (see README: "Run it locally")
+.bundle/
+vendor/
 Gemfile.lock
-node_modules
-package.json
-favicon.ico
+
+# Misc
+node_modules/
+.DS_Store

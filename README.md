@@ -1,248 +1,166 @@
-# Banghao Chi's Academic Website
+# banghaochi.com
 
-This repository contains the source code for [Banghao Chi's](https://biboyqg.github.io) academic website, built with Jekyll and hosted on GitHub Pages. The site showcases research publications, projects, and academic work in ML Systems.
+Source for [banghaochi.com](https://banghaochi.com), Banghao Chi's academic
+homepage. It is a single-page Jekyll site served by GitHub Pages: content
+lives in YAML and Markdown, and the design is plain HTML, CSS and JavaScript
+with no build step beyond Jekyll itself.
 
-## 🌐 Live Site
+## Updating the site
 
-Visit the website at: [biboyqg.github.io](https://biboyqg.github.io)
+Everything you normally edit is content. Each data file starts with a comment
+that documents its fields.
 
-## 📋 About
+| To change | Edit |
+| --- | --- |
+| News | `_data/news.yml` |
+| Bio (the two paragraphs at the top) | `index.md` |
+| Name, role, email, profile links, CV path | `_data/profile.yml` |
+| Publications | `_data/publications.yml` |
+| Ongoing projects, manuscripts, reports | `_data/projects.yml` |
+| Open-source repositories | `_data/open_source.yml` |
+| Research and teaching experience | `_data/experience.yml` |
+| Education | `_data/education.yml` |
+| Honors | `_data/awards.yml` |
+| Section order, titles and notes | `_data/sections.yml` |
+| Site title, social preview text, analytics ID | `_config.yml` |
+| CV | replace `pdfs/CV.pdf` |
 
-This is a Jekyll-based static site designed specifically for academic researchers and engineers. The site features:
+Commit and push to `master` and GitHub Pages publishes the change in about a
+minute.
 
-- **Research Publications**: Organized display of academic papers with abstracts, PDFs, and code links
-- **Project Showcase**: Visual portfolio of research projects and implementations
-- **Responsive Design**: Modern, clean interface optimized for both desktop and mobile
-- **Performance Optimized**: Automatic thumbnail generation for fast loading
-- **SEO Friendly**: Proper meta tags, sitemaps, and structured data
+### Add a news item
 
-## 🏗️ Technical Stack
-
-- **Static Site Generator**: Jekyll
-- **Hosting**: GitHub Pages
-- **Styling**: Sass/SCSS
-- **Domain**: Custom domain with CNAME configuration
-- **Image Optimization**: Automatic thumbnail generation
-
-## 📁 Project Structure
-
-```
-├── _data/              # YAML data files for content management
-│   ├── work_experience.yml  # Work experience and positions
-│   └── awards.yml           # Awards and honors
-├── _layouts/           # Jekyll layout templates
-├── _posts/            # Research publications and blog posts
-├── _sass/             # Sass stylesheets and components
-├── images/            # Full-size images and figures
-├── tn/images/         # Auto-generated thumbnails
-├── pdfs/              # Research papers and documents
-├── _config.yml        # Jekyll configuration
-├── style.scss         # Main stylesheet
-└── _make_thumbnails.sh # Thumbnail generation script
-```
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Ruby (2.7 or higher)
-- Jekyll
-- Git
-
-### Local Development
-
-1. **Clone the repository**
-
-   ```bash
-   git clone https://github.com/biboyqg/biboyqg.github.io.git
-   cd biboyqg.github.io
-   ```
-
-2. **Install dependencies**
-
-   ```bash
-   gem install jekyll bundler
-   bundle install
-   ```
-
-3. **Generate thumbnails** (if you've added new images)
-
-   ```bash
-   chmod +x _make_thumbnails.sh
-   ./_make_thumbnails.sh
-   ```
-
-4. **Run the development server**
-
-   ```bash
-   bundle exec jekyll serve
-   ```
-
-5. **View the site**
-   Open your browser to `http://localhost:4000`
-
-### Adding New Content
-
-#### Adding a Research Publication
-
-Create a new file in `_posts/` with the format `YYYY-MM-DD-title.markdown`:
+Add an entry to `_data/news.yml`:
 
 ```yaml
----
-layout: post
-title: "Your Paper Title"
-date: 2025-01-01 22:21:59 +00:00
-image: /images/your_image.png
-categories: [CATEGORY]
-author: "Your Name"
-authors: "<strong>Your Name</strong>, Co-author Name, et. al."
-venue: "Conference/Journal Name"
-paper: /pdfs/your_paper.pdf
-code: https://github.com/your-username/your-repo
----
-Brief description or abstract of your paper...
+- date: 2027-01-15
+  text: >-
+    Something happened, with a [link](https://example.com) and *emphasis*.
 ```
 
-#### Adding Work Experience
+- Entries are sorted by date at build time, so position in the file does not
+  matter.
+- The newest five show by default and the rest sit behind "Earlier news".
+  Change the number with `news_limit` in `_config.yml`.
+- Only the month and year are displayed. Entries from the last 45 days get a
+  small "new" dot automatically.
+- To point at an entry on the page, link to its `id`:
+  `[*SysPilot*](#syspilot)`.
 
-Add entries to `_data/work_experience.yml`:
+### Add a publication or project
 
-**For Academic/Research Positions:**
-```yaml
-- title: "Research Intern"
-  organization: "Organization Name"
-  organization_short: "SHORT"  # Optional abbreviation
-  organization_url: "https://org.edu/"  # Optional
-  location: "City/University"
-  period: "Fall 2024 - Spring 2025"
+Copy an existing entry in `_data/publications.yml` or `_data/projects.yml` and
+edit it. The `id` becomes the entry's anchor (`banghaochi.com/#id`), and the
+first item under `links` is also where the title links.
+
+When a project is published, move its entry from `projects.yml` to
+`publications.yml` and add `venue`, `venue_short`, `year` and `authors`.
+
+### Figures
+
+Put the full-size figure in `images/`, name it in the entry's `image` field,
+then generate its thumbnail:
+
+```sh
+scripts/make-thumbs.sh    # needs ImageMagick 7: brew install imagemagick
 ```
 
-**For Course-Related Positions:**
-```yaml
-- title: "Teaching Assistant"
-  course_code: "CS 357"
-  course_url: "https://course-website.edu/"  # Optional
-  location: "University"
-  period: "Fall 2024 - Spring 2025"
+The script writes `images/thumbs/<name>.webp` and only rebuilds thumbnails
+that are missing or older than their source. An entry without a thumbnail
+still works: the page falls back to the full-size image.
+
+## Run it locally
+
+You need Ruby 2.6 or newer and Bundler. The Ruby that ships with macOS works.
+
+```sh
+bundle config set --local path vendor/bundle   # once
+bundle install                                 # once
+bundle exec jekyll serve --livereload          # http://localhost:4000
 ```
 
-#### Adding Awards & Honors
+The `Gemfile` pins the same Jekyll, Liquid and kramdown versions GitHub Pages
+runs, so a local build matches production. GitHub Pages itself ignores the
+`Gemfile`.
 
-Add entries to `_data/awards.yml`:
+Google Analytics is only included in production builds, so local previews are
+never counted. To build exactly what GitHub Pages builds:
 
-```yaml
-- year: "2025"
-  award: "Award Name (description)"
-  institution: "Institution Name"
+```sh
+JEKYLL_ENV=production bundle exec jekyll build   # output in _site/
 ```
 
-#### Adding Images
+## How it is put together
 
-1. Add full-size images to the `images/` directory
-2. Run the thumbnail generation script: `./_make_thumbnails.sh`
-3. Thumbnails will be automatically created in `tn/images/`
+```
+index.md                  Bio text; uses the home layout
+404.html                  Not-found page
+_config.yml               Site settings
+_data/                    All content (see the table above)
+_layouts/
+  default.html            Page skeleton: head, header, footer
+  home.html               Hero, then one section per entry in sections.yml
+_includes/
+  head.html               Metadata, social cards, fonts, theme boot script
+  header.html             Top bar, section nav, mobile menu
+  footer.html             Contact block and footer
+  work.html               One publication or project entry
+  news-item.html          One news row
+  icon.html               Inline SVG icons
+  sections/<id>.html      One template per section
+assets/
+  css/main.css            All styles, in numbered sections
+  js/main.js              All behaviour, in numbered sections
+  fonts/                  Self-hosted fonts (see assets/fonts/README.md)
+  icons/                  Favicon and touch icon
+images/                   Figures, portrait, social card
+images/thumbs/            Generated thumbnails
+pdfs/                     CV and manuscripts
+scripts/                  make-thumbs.sh, build-fonts.py
+```
 
-## ⚙️ Configuration
+A section is its entry in `_data/sections.yml` plus the template
+`_includes/sections/<id>.html`. Reorder the entries to reorder the page, or
+remove one to hide that section. To add a section, add an entry and a template
+with the same `id`.
 
-Key configuration options in `_config.yml`:
+### Design
 
-- **Personal Information**: Update name, email, social links
-- **Site URL**: Configure for your domain
-- **Navigation**: Customize header and footer links
-- **Analytics**: Add Google Analytics tracking (optional)
+- **Type.** Newsreader (serif) for the name, bio and titles; Geist for body
+  text; Geist Mono for dates and labels. Emphasis is always set in the serif
+  italic.
+- **Colour.** Warm paper in the light theme and near-black in the dark theme,
+  with one accent, Illini orange. Every colour is a custom property at the top
+  of `main.css`, defined once per theme.
+- **Layout.** A left rail holds the section titles and the content sits in two
+  columns beside it. Below about 990px the rail moves above the content, and
+  below 640px everything is a single column.
+- **Theme.** Follows the system setting until the visitor uses the toggle,
+  then remembers their choice.
 
-## 🎨 Customization
+### Behaviour
 
-### Styling
+`main.js` is one dependency-free file. Everything in it is an enhancement:
+with JavaScript off the page shows all of its content, with every news item
+and summary expanded.
 
-- Main styles: `style.scss`
-- Component styles: `_sass/` directory
-- Color scheme and typography can be customized in the Sass variables
+- Theme toggle, sticky header, scroll-spy navigation, mobile menu
+- Reveal-on-scroll and the load animation of the name
+- "Earlier news" and the three-line summaries with "More"
+- Figure viewer, opened by clicking a thumbnail
+- Copy-email button and the local clock in the footer
+- Live GitHub star and fork counts, cached for six hours in the browser and
+  hidden if the GitHub API cannot be reached
 
-### Layout Templates
+Animation is switched off for visitors who ask their system for reduced
+motion, and the page has a print stylesheet.
 
-- `_layouts/default.html`: Main page template
-- `_layouts/post.html`: Individual post template
+## Deployment
 
-### Categories
+GitHub Pages builds the `master` branch. `CNAME` maps the site to
+`banghaochi.com`, and `jekyll-sitemap` generates `sitemap.xml`.
 
-The site supports multiple post categories:
+## Licence
 
-- Research publications
-- Projects
-- Blog posts
-- Conference presentations
-
-## 🔧 Technical Features
-
-### Data-Driven Content Management
-
-The site uses Jekyll's `_data` directory for managing structured content:
-
-- **Work Experience**: Automatically renders different formats for academic positions ("Research Intern at NCSA") vs. courses ("Teaching Assistant for CS 357")
-- **Awards & Honors**: Table format with year, award, and institution columns
-- **Easy Updates**: Modify YAML files instead of editing HTML templates
-
-### Automatic Thumbnail Generation
-
-The `_make_thumbnails.sh` script automatically generates optimized thumbnails for all images, improving page load times while maintaining visual quality.
-
-### SEO Optimization
-
-- Automatic sitemap generation
-- Open Graph meta tags
-- Structured data for academic publications
-- Custom permalinks for clean URLs
-
-### Performance
-
-- Sass compilation and compression
-- Image optimization through thumbnails
-- Minimal JavaScript for fast loading
-- Mobile-responsive design
-
-## 📝 Content Guidelines
-
-### Research Publications
-- **Images**: Use high-quality images for research figures and project screenshots
-- **PDFs**: Store papers and documents in the `pdfs/` directory
-- **Code Links**: Include GitHub repositories for reproducible research
-- **Abstracts**: Keep post descriptions concise but informative
-
-### Work Experience & Awards
-- **Consistency**: Use consistent date formats (e.g., "Fall 2024 - Spring 2025")
-- **URLs**: Include relevant links to organizations, courses, or institutions when available
-- **Abbreviations**: Use `organization_short` for commonly abbreviated organizations (e.g., "NCSA", "SSAIL")
-- **Course Codes**: Use standard course numbering (e.g., "CS 357", "CS 409")
-
-## 🤝 Contributing
-
-This template is open for use by other researchers. Feel free to:
-
-1. Fork this repository
-2. Customize for your own academic website
-3. Submit improvements via pull requests
-
-**Please respect copyright**: Do not reuse personal content from `images/`, `pdfs/`, or `_posts/` directories.
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- Built on [Jekyll Now](https://github.com/barryclark/jekyll-now)
-- Design inspired by [Jon Barron's website](https://jonbarron.info/)
-- Hosted on GitHub Pages
-
-## 📧 Contact
-
-**Banghao Chi**
-
-- Email: banghao2@illinois.edu
-- GitHub: [@biboyqg](https://github.com/biboyqg)
-- LinkedIn: [banghao-chi](https://linkedin.com/in/banghao-chi-550737276)
-
----
-
-_This website serves as a portfolio for academic research and professional work in ML Systems._
+The fonts are under the SIL Open Font License (see `assets/fonts/`). For
+everything else see `LICENSE`.

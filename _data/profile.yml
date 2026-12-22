@@ -1,0 +1,29 @@
+# Who you are. Shown in the hero, the header, the footer and the page metadata.
+
+name: Banghao Chi
+role: M.S. student in Computer Science
+affiliation: University of Illinois Urbana-Champaign
+affiliation_url: https://illinois.edu/
+
+email: banghao2@illinois.edu
+avatar: profile.png        # file in images/
+cv: /pdfs/CV.pdf
+
+# Shown in the footer with a live local clock.
+location: Urbana, IL
+timezone: America/Chicago
+
+# Profile links, in display order. `sameas: true` also lists the link in the
+# structured data search engines read.
+links:
+  - label: GitHub
+    url: https://github.com/BiboyQG
+    sameas: true
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?user=QIAAPx4AAAAJ&hl=en
+    sameas: true
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/banghao-chi/
+    sameas: true
+  - label: Blog
+    url: https://banghaochi.com/blog/

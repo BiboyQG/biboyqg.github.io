@@ -1,0 +1,30 @@
+{%- assign groups = "research:Research,teaching:Teaching" | split: "," -%}
+{%- for group in groups -%}
+{%- assign parts = group | split: ":" -%}
+{%- assign items = site.data.experience | where: "kind", parts[0] -%}
+{%- if items.size > 0 %}
+<div class="group">
+  <h3 class="group__title">{{ parts[1] }}</h3>
+  <ol class="rows">
+    {%- for e in items %}
+    <li class="row" data-reveal>
+      <p class="row__when">{{ e.period }}</p>
+      <div class="row__what">
+        <p class="row__title">{{ e.title }}</p>
+        <p class="row__sub">
+          {%- if e.course_code -%}
+            {%- capture course -%}{{ e.course_code }}{% if e.course_name %}: {{ e.course_name }}{% endif %}{%- endcapture -%}
+            {%- if e.course_url %}<a href="{{ e.course_url }}">{{ course }}</a>{% else %}{{ course }}{% endif -%}
+          {%- elsif e.organization -%}
+            {%- if e.organization_url %}<a href="{{ e.organization_url }}">{{ e.organization }}</a>{% else %}{{ e.organization }}{% endif -%}
+            {%- if e.organization_short %} ({{ e.organization_short }}){% endif -%}
+          {%- endif -%}
+          {%- if e.location %}<span class="sep" aria-hidden="true">·</span>{{ e.location }}{% endif -%}
+        </p>
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+</div>
+{%- endif -%}
+{%- endfor %}

@@ -1,0 +1,14 @@
+{%- comment -%} A year shared by consecutive awards is printed once. {%- endcomment -%}
+{%- assign prev_year = "" -%}
+<ol class="rows rows--year">
+  {%- for a in site.data.awards %}
+  <li class="row" data-reveal>
+    <p class="row__when">{% if a.year == prev_year %}<span class="sr-only">{{ a.year }}</span>{% else %}{{ a.year }}{% endif %}</p>
+    <div class="row__what">
+      <p class="row__title">{{ a.award }}</p>
+      <p class="row__sub">{{ a.institution }}{% if a.detail %}<span class="sep" aria-hidden="true">·</span>{{ a.detail }}{% endif %}</p>
+    </div>
+  </li>
+  {%- assign prev_year = a.year -%}
+  {%- endfor %}
+</ol>

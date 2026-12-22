@@ -1,0 +1,40 @@
+{%- assign profile = site.data.profile -%}
+{%- assign is_home = false -%}
+{%- if page.layout == "home" -%}{%- assign is_home = true -%}{%- endif -%}
+<header class="site-header" data-header{% if is_home %} data-hero-visible="true"{% endif %}>
+  <div class="shell site-header__inner">
+    <a class="wordmark" href="{% if is_home %}#top{% else %}{{ '/' | relative_url }}{% endif %}" data-wordmark>{{ profile.name }}</a>
+    {%- if is_home %}
+    <nav class="nav" aria-label="Sections" data-nav>
+      <ul class="nav__list">
+        {%- for s in site.data.sections %}
+        <li><a class="nav__link" href="#{{ s.id }}">{{ s.label }}</a></li>
+        {%- endfor %}
+      </ul>
+      <span class="nav__indicator" aria-hidden="true"></span>
+    </nav>
+    {%- endif %}
+    <div class="site-header__tools">
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme">
+        {%- include icon.html name="theme" -%}
+      </button>
+      {%- if is_home %}
+      <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="menu-btn__label">Menu</span>
+        <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+      {%- endif %}
+    </div>
+  </div>
+  {%- if is_home %}
+  <div class="menu" id="menu" data-menu hidden>
+    <nav class="shell" aria-label="Sections">
+      <ol class="menu__list">
+        {%- for s in site.data.sections %}
+        <li style="--i: {{ forloop.index0 }}"><a class="menu__link" href="#{{ s.id }}"><span class="menu__num">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>{{ s.label }}</a></li>
+        {%- endfor %}
+      </ol>
+    </nav>
+  </div>
+  {%- endif %}
+</header>

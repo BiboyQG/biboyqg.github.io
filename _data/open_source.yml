@@ -1,0 +1,24 @@
+# Open-source projects, in display order. Star and fork counts are fetched
+# live from the GitHub API in the visitor's browser.
+#
+#   - title: Project
+#     repo: owner/name            # GitHub "owner/name"
+#     description: One sentence.
+
+- title: WeChat-MCP
+  repo: BiboyQG/WeChat-MCP
+  description: >-
+    An MCP server for macOS that lets Claude, ChatGPT, and other assistants
+    read messages, send replies, and automate core WeChat workflows.
+
+- title: bob-cosyvoice
+  repo: BiboyQG/bob-cosyvoice
+  description: >-
+    A Bob plugin that connects to a self-hosted CosyVoice service so Bob can
+    generate text-to-speech directly from translated text.
+
+- title: Spreadsheet-RL
+  repo: Spreadsheet-RL/Spreadsheet-RL
+  description: >-
+    An end-to-end reinforcement learning post-training framework for
+    spreadsheet agents in a realistic Microsoft Excel environment (ICLR 2027).

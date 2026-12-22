@@ -1,0 +1,90 @@
+# Research projects: ongoing work, manuscripts and reports that are not (yet)
+# peer-reviewed publications. Display order — newest first.
+#
+#   - id: short-name            # anchor: banghaochi.com/#short-name
+#     title: "Project title"
+#     status: ongoing           # optional; `ongoing` shows a live "In progress" marker
+#     kind: Manuscript          # optional label shown when the project is not ongoing
+#     where: SSAIL, UIUC        # lab / institution
+#     period: "Aug 2026 – Present"
+#     with: "advised by ..."    # optional: advisor / collaborators
+#     image: figure.png         # optional, file in images/ (run scripts/make-thumbs.sh)
+#     summary: >-               # one paragraph; long text collapses to three lines
+#       What the project does.
+#     links:                    # optional; the first one is also the title link
+#       - { label: Code, url: "https://..." }
+#
+# When a project is published, move it to publications.yml.
+
+- id: syspilot
+  title: "SysPilot: An Autonomous Self-Improving LLM Serving System"
+  status: ongoing
+  where: SSAIL, UIUC
+  period: "Aug 2026 – Present"
+  with: "advised by Minjia Zhang"
+  image: syspilot.png
+  summary: >-
+    We build SysPilot, an autonomous self-improving serving system on SGLang
+    that decouples zero-overhead live serving from ledger-backed CPU staging.
+    SysPilot runs real scheduler and KV/Mamba-cache commits on CPU via a
+    CPU-coupled hybrid ridge–GBDT predictor with online re-calibration
+    (12–31× faster than GPU replays within 4.1% error), uses counterfactual
+    probes and GPU profiling to route parallel control-, data-, and
+    cross-layer branches, and gates promotion behind AST/LLM diff checks,
+    concurrent log-probability parity, and task-noise-gated causal paired
+    replays—achieving 1.35× (up to 1.58×) and 1.25× geomean speedups over
+    tuned flag sweeps on 4× AMD MI300A and 4× NVIDIA GH200 with rapid
+    warm-start drift recovery.
+
+- id: sidh
+  title: "SIDH: Self-Improving Data Harnesses for Agentic Reinforcement Learning"
+  status: ongoing
+  where: SSAIL, UIUC
+  period: "Aug 2026 – Present"
+  with: "advised by Minjia Zhang"
+  image: sidh.png
+  summary: >-
+    We propose Self-Improving Data Harnesses (SIDH), a domain-general
+    RSI-inspired framework where an outer optimizer iteratively evolves a
+    multi-agent Curator–Builder–Auditor data harness from execution traces to
+    synthesize source-grounded, executable-reward RL tasks, gated by a blinded
+    held-out acceptance suite combining model-family-isolated two-order
+    pairwise judging, rollout learnability checks, and executable reward
+    self-verification.
+  links:
+    - { label: Dataset, url: "https://huggingface.co/Self-Improving-Data-Harness" }
+
+- id: q-lidar
+  title: "Q-LiDAR: Efficient and Accurate Training-Free Quantization for Point Cloud 3D Object Detection Models"
+  kind: Manuscript
+  where: SSAIL & NCSA, UIUC
+  period: "Mar 2024 – Dec 2024"
+  with: "with Hongbo Zheng, Minjia Zhang, et al."
+  image: q_lidar.png
+  summary: >-
+    We introduce Q-LiDAR, a training-free quantization framework for 3D LiDAR
+    object detection models that improves inference efficiency without
+    compromising accuracy by combining component-specific techniques like
+    SmoothQConv, channel-wise quantization, and Hessian-guided bit-width
+    allocation.
+  links:
+    - { label: Manuscript, url: "/pdfs/q_lidar.pdf" }
+    - { label: Code, url: "https://github.com/BiboyQG/Quantization-on-3D-Object-Detection" }
+
+- id: knowledge-agents
+  title: "LLM-based Knowledge Agents"
+  kind: Research report
+  where: NCSA SPIN, UIUC
+  period: "Fall 2024 – Spring 2025"
+  with: "with Kevin Chang"
+  image: knowledge.png
+  summary: >-
+    We present a structured, modular information retrieval system that
+    combines Finite State Machines (FSMs) with Large Language Models (LLMs) to
+    automatically extract and enhance entity-specific information from the
+    web, using recursive link analysis, dynamic schema generation, and
+    JSON-based structured outputs.
+  links:
+    - { label: Report, url: "/pdfs/knowledge.pdf" }
+    - { label: Code, url: "https://github.com/BiboyQG/SPIN" }
+    - { label: Video, url: "https://drive.google.com/file/d/1NfJb7PlCTLgdWJNAMGxVCz5PRmFC1MY_/view?usp=sharing" }

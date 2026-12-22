@@ -1,0 +1,24 @@
+# Education, newest first.
+#
+#   - institution: "University"
+#     url: "https://..."          # optional
+#     degree: "Degree, field"
+#     note: "Honors, thesis, ..." # optional
+#     period: "Fall 2025 – Present"
+
+- institution: "University of Illinois Urbana-Champaign"
+  url: "https://illinois.edu/"
+  degree: "M.S. in Computer Science"
+  period: "Fall 2025 – Present"
+
+- institution: "University of Illinois Urbana-Champaign"
+  url: "https://illinois.edu/"
+  degree: "B.S. in Mathematics (Data Optimization), Minor in Computer Science"
+  note: "High Distinction"
+  period: "Fall 2023 – Aug 2025"
+
+- institution: "Xi'an Jiaotong-Liverpool University"
+  url: "https://www.xjtlu.edu.cn/en"
+  degree: "B.S. in Information and Computing Science (transferred)"
+  note: "First Class Honors"
+  period: "Fall 2021 – Spring 2023"
