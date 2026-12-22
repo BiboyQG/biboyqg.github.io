@@ -536,27 +536,36 @@ b {
 }
 
 /* Theme toggle: the sun's core grows into a moon while the rays retract. */
+.theme-icon {
+  transition: color 0.22s ease, transform 0.52s var(--ease-out);
+}
+
 .theme-icon__core,
 .theme-icon__rays {
-  transform-origin: center;
-  transition: transform 0.6s var(--ease-out), opacity 0.3s;
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition: transform 0.52s var(--ease-out), opacity 0.26s ease;
 }
 
 .theme-icon__cut {
-  transition: transform 0.6s var(--ease-out);
+  transition: transform 0.52s var(--ease-out);
+}
+
+[data-theme="dark"] .theme-icon {
+  transform: rotate(-12deg);
 }
 
 [data-theme="dark"] .theme-icon__core {
-  transform: scale(1.6);
+  transform: scale(1.65);
 }
 
 [data-theme="dark"] .theme-icon__cut {
-  transform: translate(-8px, 6px);
+  transform: translate(-7px, 4px);
 }
 
 [data-theme="dark"] .theme-icon__rays {
   opacity: 0;
-  transform: rotate(-60deg) scale(0.4);
+  transform: rotate(-45deg) scale(0.45);
 }
 
 .menu-btn {
@@ -1713,17 +1722,36 @@ html[data-lightbox-open] {
   transition-delay: var(--reveal-delay, 0ms);
 }
 
-/* Theme switch: the new theme wipes in as a circle from the toggle. */
-html[data-theme-switching] *,
+/* Theme switch: smooth page cross-fade while the sun/moon icon morphs live. */
+html[data-theme-switching] *:not(.theme-toggle):not(.theme-toggle *),
 html[data-theme-switching] *::before,
 html[data-theme-switching] *::after {
   transition: none !important;
 }
 
-html[data-theme-switching]::view-transition-old(root),
-html[data-theme-switching]::view-transition-new(root) {
+html[data-theme-switching] .theme-toggle {
+  view-transition-name: theme-toggle;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: fade 0.22s ease both;
+}
+
+::view-transition-group(theme-toggle),
+::view-transition-new(theme-toggle) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(theme-toggle) {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -214,17 +214,21 @@
 
   applyTheme(root.getAttribute("data-theme") || "light", root.getAttribute("data-theme-source") || "system");
 
+  var themeSwitchId = 0;
+
   function switchTheme() {
     var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
     var system = darkQuery.matches ? "dark" : "light";
     var source = next === system ? "system" : "user";
     storageSet("theme", source === "user" ? next : null);
 
+    var id = ++themeSwitchId;
     function done() {
-      root.removeAttribute("data-theme-switching");
+      if (id === themeSwitchId) root.removeAttribute("data-theme-switching");
     }
 
-    // Colours change in one step (no per-element fades racing each other).
+    // Colours change in one step (no per-element fades racing each other),
+    // while the sun/moon icon plays its own morph transition.
     root.setAttribute("data-theme-switching", "");
 
     if (!document.startViewTransition || reducedMotion()) {
@@ -235,22 +239,9 @@
       return;
     }
 
-    // Circular wipe that opens from the toggle button.
-    var rect = themeToggle.getBoundingClientRect();
-    var x = rect.left + rect.width / 2;
-    var y = rect.top + rect.height / 2;
-    var radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
     var transition = document.startViewTransition(function () {
       applyTheme(next, source);
     });
-    transition.ready
-      .then(function () {
-        root.animate(
-          { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + radius + "px at " + x + "px " + y + "px)"] },
-          { duration: 650, easing: EASE_IN_OUT, pseudoElement: "::view-transition-new(root)" }
-        );
-      })
-      .catch(function () {});
     transition.finished.then(done, done);
   }
 
