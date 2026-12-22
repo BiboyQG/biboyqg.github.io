@@ -31,7 +31,7 @@
       {%- elsif w.kind -%}
       <span class="work__kind">{{ w.kind }}</span>
       {%- endif -%}
-      {%- if w.where or w.period %}{% if w.status == "ongoing" or w.kind %} {% endif %}<span>{{ w.where }}{% if w.where and w.period %} ({{ w.period }}){% elsif w.period %}{{ w.period }}{% endif %}</span>{% endif %}
+      {%- if w.where or w.period %}{% if w.status == "ongoing" or w.kind %}{{ " " }}{% endif %}<span>{{ w.where }}{% if w.where and w.period %} ({{ w.period }}){% elsif w.period %}{{ w.period }}{% endif %}</span>{% endif %}
       {%- endif -%}
     </p>
     <h3 class="work__title">
